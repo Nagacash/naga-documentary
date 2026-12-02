@@ -23,7 +23,7 @@ One entry point. The user gives a script and assets. This skill chooses styles p
 - **Stills before full render, every time.**
 - **Attribution.** The bundled Kaz engines are MIT. Keep `LICENSE-kaz-documentary` and `NOTICE-kaz-documentary.md` with them. Fonts are OFL. Record each font's licence in `NOTICE.md`.
 - **Keys stay out of chat.** The ElevenLabs key lives in `~/.zshrc` as `ELEVENLABS_API_KEY`, and the Higgsfield key as `HIGGSFIELD_API_KEY`. Never print them. If a user pastes a key into chat, tell them to rotate it.
-- **Generated images need a yes.** Each Higgsfield request costs credits. Run `higgsfield_images.py` only for GENERATE rows the user has agreed to.
+- **AI images are opt-in.** Use Higgsfield only when the user asks for AI-generated content. Each request costs credits, so confirm the prompts and count first.
 
 ## Setup (once per machine)
 
@@ -50,8 +50,8 @@ Run every script with `.venv-naga-doc/bin/python`. Do not rely on the system `py
    ```bash
    python3 scripts/materials_sheet.py shots.json PROJECT/assets -o materials.md
    ```
-   Show the SUPPLY rows first, with exact file names. GENERATE rows need nothing from the user, but they do need the user's yes before step 4a.
-   4a. **Generate images (optional, Higgsfield).** Put the agreed prompts in a JSON file, keyed by file name, then run:
+   Show the SUPPLY rows first, with exact file names. GENERATE rows go to step 4a only if the user wants AI-generated images. Otherwise ask the user to supply them.
+   4a. **Generate images (only if the user wants AI-generated content).** Skip this step otherwise and use SUPPLY images or stock the user provides. If the user does want it, put the agreed prompts in a JSON file, keyed by file name, then run:
    ```bash
    .venv-naga-doc/bin/python scripts/higgsfield_images.py PROMPTS.json PROJECT/work/images
    ```

@@ -28,7 +28,7 @@ Stills come first. You check the layout on a few frames before the full render.
 | 1. Voice and timing | ElevenLabs voiceover, word timings, cue times | `scripts/eleven_tts.py` |
 | 2. Route | Each section gets a style (see `references/style-router.md`) | — |
 | 3. Materials | Shot list to HAVE / SUPPLY / GENERATE sheet | `scripts/materials_sheet.py` |
-| 4. Images (optional) | Generate the GENERATE rows | `scripts/higgsfield_images.py` |
+| 4. AI images (only if you want AI-generated content) | Generate the GENERATE rows with Higgsfield | `scripts/higgsfield_images.py` |
 | 5. Project file | Scenes, cards, strings, circles, theme | `templates/project_example.json` |
 | 6. Stills | Check the layout before rendering | `scripts/render_cards.py --stills` |
 | 7. Full render | Renders in parallel, then muxes the voice | `scripts/render_cards.py` |
@@ -46,7 +46,7 @@ Keys go in your shell profile, never in the project:
 
 ```bash
 export ELEVENLABS_API_KEY="..."
-export HIGGSFIELD_API_KEY="..."
+export HIGGSFIELD_API_KEY="..."   # only if you generate AI images
 ```
 
 `ffmpeg` must be on your PATH.
@@ -57,7 +57,7 @@ export HIGGSFIELD_API_KEY="..."
 # voice and cue times
 .venv/bin/python scripts/eleven_tts.py SCRIPT.txt PROJECT/work --cues "Start with,camera move"
 
-# generated images, if you agreed to them
+# AI-generated images, only if you want them (costs credits)
 .venv/bin/python scripts/higgsfield_images.py PROMPTS.json PROJECT/work/images
 
 # stills, then full render
@@ -110,5 +110,5 @@ docs/                 README images
 - **Engine code** is derived from the Kaz documentary plugin, licensed MIT. See [`LICENSE-kaz-documentary`](LICENSE-kaz-documentary) and [`NOTICE-kaz-documentary.md`](NOTICE-kaz-documentary.md).
 - **Fonts:** Anton and Bungee, SIL Open Font License 1.1, from Google Fonts. Copied unmodified.
 - **Voice:** ElevenLabs. Use it under your own ElevenLabs terms.
-- **Images:** the hero image was generated with Higgsfield.
+- **Images:** the hero image was generated with Higgsfield. The skill only calls Higgsfield when AI-generated content is wanted.
 - **New additions** (renderer theme, image script, README and docs): MIT, see [`LICENSE`](LICENSE).
