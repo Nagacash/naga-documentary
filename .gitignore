@@ -11,3 +11,4 @@ test-naga-ai-content/
 # macOS
 .DS_Store
 ._*
+!docs/example-*.mp4
