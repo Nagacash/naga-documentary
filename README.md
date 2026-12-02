@@ -118,3 +118,7 @@ docs/                 README images
 - **Voice:** ElevenLabs. Use it under your own ElevenLabs terms.
 - **Images:** the hero image was generated with Higgsfield. The skill only calls Higgsfield when AI-generated content is wanted.
 - **New additions** (renderer theme, image script, README and docs): MIT, see [`LICENSE`](LICENSE).
+
+---
+
+Designed by [Naga Codex](https://nagacodex.cloud).
