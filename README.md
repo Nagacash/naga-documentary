@@ -5,7 +5,7 @@
 <h1 align="center">naga-documentary</h1>
 
 <p align="center">
-  A skill for narrated documentary and explainer animation.<br>
+  A Claude Code skill for narrated documentary and explainer animation.<br>
   Give it a script and images. It picks a visual style per section, renders a card-based video, and adds a voiceover.
 </p>
 
@@ -16,7 +16,7 @@
 - **Splits a script into sections** and routes each one to a style (map board, evidence board, paper press, vintage insert, explainer, cel-vector).
 - **Builds a materials sheet.** Every image is marked HAVE, SUPPLY (you upload) or GENERATE, with exact file names.
 - **Adds the voiceover** with ElevenLabs and uses its word timings to set scene times.
-- **Generates images** with Higgsfield when you agree to it.
+- **Generates images** with Higgsfield, only when you ask for AI-generated content.
 - **Renders a 1920×1080, 30 fps MP4** from one JSON project file. It has a kinetic line-by-line text reveal, accent strings and circles, a single camera path, and an optional colour theme.
 
 Stills come first. You check the layout on a few frames before the full render.
@@ -26,6 +26,91 @@ Stills come first. You check the layout on a few frames before the full render.
 A 50-second test video made with this skill: a voiceover, cards with timed reveals, and AI-generated images (Higgsfield) on a dark theme with a gold accent.
 
 [Watch the example (MP4, 960×540, 1.2 MB)](docs/example-naga-ai-content.mp4)
+
+## Quick start
+
+You need: **Python 3.12**, **ffmpeg**, and an **ElevenLabs API key** (for the voiceover). A **Higgsfield key** is only needed for AI-generated images.
+
+### 1. Install the skill
+
+```bash
+git clone https://github.com/Nagacash/naga-documentary.git ~/.claude/skills/naga-documentary
+```
+
+Then start a new Claude Code session. Claude loads the skill from `SKILL.md`.
+
+### 2. Set up the render environment (once)
+
+```bash
+SKILL=~/.claude/skills/naga-documentary
+cd "$SKILL"
+python3.12 -m venv .venv
+.venv/bin/pip install --only-binary=:all: numpy opencv-python-headless pillow
+```
+
+### 3. Add your API keys
+
+Put these in `~/.zshrc` (or your shell profile), then open a new terminal. Never put keys in a project file or in chat.
+
+```bash
+export ELEVENLABS_API_KEY="your-key"
+export HIGGSFIELD_API_KEY="your-key"   # only if you want AI-generated images
+```
+
+### 4. Make a project folder
+
+Create a folder for the video, for example `~/Videos/my-video/`, and add:
+
+- `script.txt`: the narration.
+- `assets/`: your images and logo. Use only images you have the rights to.
+- `project.json`: copy it from `templates/project_example.json` in the skill folder, then edit the scenes and cards.
+
+Paths in `project.json` are relative to that file.
+
+### 5. Generate the voiceover
+
+```bash
+cd ~/Videos/my-video
+"$SKILL/.venv/bin/python" "$SKILL/scripts/eleven_tts.py" script.txt work --cues "Start with,camera move"
+```
+
+The command prints the start time of each cue in seconds. Use those as the `t` values in `project.json`.
+
+Set `"voice": "work/voice_el.mp3"` in `project.json` so the render uses this file.
+
+### 6. Check the layout with stills
+
+```bash
+"$SKILL/.venv/bin/python" "$SKILL/scripts/render_cards.py" project.json --stills 2,8,17,35,47
+```
+
+Open the PNGs in `work/`. Check that text isn't clipped, cards don't overlap, and circles sit on the right words. Fix `project.json` and run this again until the stills look right.
+
+### 7. Render the full video
+
+```bash
+"$SKILL/.venv/bin/python" "$SKILL/scripts/render_cards.py" project.json
+```
+
+This takes several minutes. The MP4 is written to the `output` path set in `project.json`. Watch the whole video before you publish it, because stills only check the layout.
+
+### Optional: AI-generated images
+
+Only do this if you want AI-generated content. Each image costs Higgsfield credits.
+
+1. Write the prompts in a JSON file, keyed by file name:
+   ```json
+   {"hf_film_reels": "Stack of vintage film reels on black, gold rim light, no text, no logos, no people"}
+   ```
+2. Generate the images:
+   ```bash
+   "$SKILL/.venv/bin/python" "$SKILL/scripts/higgsfield_images.py" prompts.json assets
+   ```
+3. Use the PNGs in `project.json` as image cards.
+
+### Asking Claude instead
+
+You can also ask Claude directly, for example: *"Make a documentary animation from `~/Videos/my-video/script.txt`."* The skill then picks styles, writes a materials sheet and runs the steps above.
 
 ## Pipeline
 
@@ -39,61 +124,9 @@ A 50-second test video made with this skill: a voiceover, cards with timed revea
 | 6. Stills | Check the layout before rendering | `scripts/render_cards.py --stills` |
 | 7. Full render | Renders in parallel, then muxes the voice | `scripts/render_cards.py` |
 
-## Install as a Claude Code skill
+## Theme
 
-Clone the repo into your personal skills folder:
-
-```bash
-git clone https://github.com/Nagacash/naga-documentary.git ~/.claude/skills/naga-documentary
-```
-
-Then start a new Claude Code session. The skill loads from `SKILL.md`. Ask for a documentary or explainer animation, for example "make a documentary animation from this script".
-
-To update later:
-
-```bash
-git -C ~/.claude/skills/naga-documentary pull
-```
-
-Rendering needs the Setup steps below (Python 3.12 venv and `ffmpeg`). The skill can't run without them.
-
-## Setup
-
-Render dependencies need Python 3.12. OpenCV wheels are not available for 3.14 yet.
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/pip install --only-binary=:all: numpy opencv-python-headless pillow
-```
-
-Keys go in your shell profile, never in the project:
-
-```bash
-export ELEVENLABS_API_KEY="..."
-export HIGGSFIELD_API_KEY="..."   # only if you generate AI images
-```
-
-`ffmpeg` must be on your PATH.
-
-## Usage
-
-```bash
-# voice and cue times
-.venv/bin/python scripts/eleven_tts.py SCRIPT.txt PROJECT/work --cues "Start with,camera move"
-
-# AI-generated images, only if you want them (costs credits)
-.venv/bin/python scripts/higgsfield_images.py PROMPTS.json PROJECT/work/images
-
-# stills, then full render
-.venv/bin/python scripts/render_cards.py PROJECT/project.json --stills 2,8,17,35,47
-.venv/bin/python scripts/render_cards.py PROJECT/project.json
-```
-
-Paths in the project file are relative to the file.
-
-### Theme
-
-Add a `theme` block to the project file to change the look. Every key is optional, and leaving it out gives the original cream-paper style.
+Add a `theme` block to `project.json` to change the look. Every key is optional. Leaving it out gives the original cream-paper style.
 
 ```json
 "theme": {
@@ -109,7 +142,27 @@ Add a `theme` block to the project file to change the look. Every key is optiona
 }
 ```
 
-An image card with `"border": 0` and a transparent PNG (for example a logo) is placed with no frame, so give the background transparency first.
+An image card with `"border": 0` and a transparent PNG (for example a logo) is placed with no frame, so make the background transparent first.
+
+## Updating
+
+```bash
+git -C ~/.claude/skills/naga-documentary pull
+```
+
+## Troubleshooting
+
+- **`ModuleNotFoundError: No module named 'cv2'`**: you ran the script with the system Python. Use `"$SKILL/.venv/bin/python"`.
+- **`ELEVENLABS_API_KEY is not set`**: add the key to your shell profile and open a new terminal.
+- **`ffmpeg: command not found`**: install it (for example `brew install ffmpeg`).
+- **Text clipped or cards overlapping in stills**: adjust `w`, `h` and `pos` for that card in `project.json`.
+
+## Limits
+
+- No photoreal people or AI video. Use a separate video tool for those.
+- `board_engine.py` still has one hard-coded example timeline. New videos should use `render_cards.py`.
+- The vintage, vox and cel modules are starter code. Each video needs its own scene functions.
+- Stills check layout only. Watch the full MP4 before you publish it.
 
 ## Repository layout
 
@@ -119,15 +172,8 @@ references/           section-to-style router, style and engine guides
 scripts/              render, TTS, image generation, materials sheet, audio
 templates/            example project file
 fonts/                Anton and Bungee (SIL OFL 1.1)
-docs/                 README images
+docs/                 README images and example video
 ```
-
-## Limits
-
-- No photoreal people or AI video. Use a separate video tool for those.
-- `board_engine.py` still has one hard-coded example timeline. New videos should use `render_cards.py`.
-- The vintage, vox and cel modules are starter code. Each video needs its own scene functions.
-- Stills check layout only. Watch the full MP4 before you publish it.
 
 ## Credits and licences
 
