@@ -40,7 +40,8 @@ Run every script with `.venv-naga-doc/bin/python`. Do not rely on the system `py
 ## Pipeline
 
 1. **Intake.** Ask only for what's missing: script, voice (ElevenLabs voice ID, or a file), image folder, logo file, website copy if the video promotes a site. Default to 16:9, 1080p, 30 fps and say so.
-2. **Voice and timing.**
+2. **Script polish (humanizer).** Before voiceover, run the script through `references/humanizer.md`. It removes AI-style wording (puffery, "nicht nur X, sondern Y", source-less "Experten" claims, closing summary lines) and keeps every fact, name and date. Show the user the changed lines when the script is in German or English prose they wrote themselves.
+3. **Voice and timing.**
    ```bash
    python3 scripts/eleven_tts.py SCRIPT.txt PROJECT/work --cues "Start with,camera move,Credit packs"
    ```

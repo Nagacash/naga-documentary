@@ -125,6 +125,7 @@ You can also ask Claude directly, for example: *"Make a documentary animation fr
 
 | Step | What happens | Command |
 |---|---|---|
+| 0. Script polish | Removes AI-style wording, keeps the facts (see `references/humanizer.md`) | — |
 | 1. Voice and timing | ElevenLabs voiceover, word timings, cue times | `scripts/eleven_tts.py` |
 | 2. Route | Each section gets a style (see `references/style-router.md`) | — |
 | 3. Materials | Shot list to HAVE / SUPPLY / GENERATE sheet | `scripts/materials_sheet.py` |
