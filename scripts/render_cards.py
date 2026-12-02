@@ -117,11 +117,22 @@ def camera_keys(scenes, dur):
 
 
 # ---------- per-process state ----------
+def _font_path(base_dir, rel):
+    """Project-relative font path; falls back to the fonts bundled with this skill."""
+    p = os.path.join(base_dir, rel)
+    if os.path.exists(p):
+        return p
+    bundled = os.path.join(HERE, "..", "fonts", os.path.basename(rel))
+    if os.path.exists(bundled):
+        return os.path.abspath(bundled)
+    sys.exit(f"font not found: {rel} (looked in the project and in the skill's fonts/)")
+
+
 def build_state(proj, base_dir):
     if STATE.get("ready"):
         return
-    be.MONO = os.path.join(base_dir, proj["fonts"]["body"])
-    be.SERIF = os.path.join(base_dir, proj["fonts"]["head"])  # stamps use the head face
+    be.MONO = _font_path(base_dir, proj["fonts"]["body"])
+    be.SERIF = _font_path(base_dir, proj["fonts"]["head"])  # stamps use the head face
     head_font, body_font = be.SERIF, be.MONO
 
     THEME.update({k: tuple(v) for k, v in proj.get("theme", {}).items()})

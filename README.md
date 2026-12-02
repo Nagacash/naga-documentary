@@ -59,13 +59,22 @@ export HIGGSFIELD_API_KEY="your-key"   # only if you want AI-generated images
 
 ### 4. Make a project folder
 
-Create a folder for the video, for example `~/Videos/my-video/`, and add:
+Create a folder for the video, for example `~/Videos/my-video/`:
+
+```bash
+SKILL=~/.claude/skills/naga-documentary
+mkdir -p ~/Videos/my-video/assets
+cp "$SKILL/templates/project_example.json" ~/Videos/my-video/project.json
+cp "$SKILL/templates/example-assets/placeholder.jpg" ~/Videos/my-video/assets/
+```
+
+Then add:
 
 - `script.txt`: the narration.
-- `assets/`: your images and logo. Use only images you have the rights to.
-- `project.json`: copy it from `templates/project_example.json` in the skill folder, then edit the scenes and cards.
+- `assets/`: your own images and logo. Use only images you have the rights to. The template uses `placeholder.jpg` until you replace it.
+- `project.json`: edit the scenes, cards and map. Change the `"path"` entries to your own files in `assets/`.
 
-Paths in `project.json` are relative to that file.
+Paths in `project.json` are relative to that file. Fonts come from the skill folder if the project has none.
 
 ### 5. Generate the voiceover
 
