@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+
+# Renders and test media (local only)
+test-naga-ai-content/
+*.mp4
+*.npy
+
+# macOS
+.DS_Store
+._*

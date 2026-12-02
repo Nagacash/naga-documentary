@@ -1,0 +1,49 @@
+{
+  "title": "Naga Films: how to make the best AI content (test)",
+  "fps": 30,
+  "size": [1920, 1080],
+  "duration": 50.0,
+  "world": [6000, 5000],
+  "work": "render_tmp",
+  "output": "../output/naga_ai_content_test_v5_skill.mp4",
+  "voice": "voice_el.mp3",
+  "map": {"path": "../assets/S02_world_map.jpg", "size": [3000, 2527], "at": [1500, 1200]},
+  "fonts": {"head": "fonts/Anton-Regular.ttf", "body": "fonts/Bungee-Regular.ttf"},
+  "scenes": [
+    {"t": 0.2,  "pos": [1400, 1130], "zoom": 1.0},
+    {"t": 4.2,  "pos": [2700, 1300], "zoom": 1.0},
+    {"t": 12.5, "pos": [3000, 2250], "zoom": 1.0},
+    {"t": 22.9, "pos": [3000, 3500], "zoom": 1.35},
+    {"t": 25.4, "pos": [1800, 3500], "zoom": 1.35},
+    {"t": 30.9, "pos": [4200, 3500], "zoom": 1.35},
+    {"t": 32.1, "pos": [4200, 4700], "zoom": 1.35},
+    {"t": 37.1, "pos": [1800, 4700], "zoom": 1.35},
+    {"t": 41.7, "pos": [1800, 2000], "zoom": 1.35},
+    {"t": 44.8, "pos": [3000, 4300], "zoom": 1.15}
+  ],
+  "cards": [
+    {"type": "image", "path": "logo_on_cream.png", "w": 400, "border": 14, "pos": [1400, 880], "rot": -1, "t0": 0.2, "t1": 4.1},
+    {"type": "paper", "lines": [["NAGA FILMS", 96], ["Every model. No gatekeeper.", 48]], "w": 1300, "h": 330, "pos": [1400, 1390], "rot": -1.5, "t0": 0.4, "t1": 4.1},
+    {"type": "paper", "lines": [["200+ MODELS", 90], ["one wallet", 48], ["Naga Film Editor", 48], ["in the browser", 48]], "w": 1100, "h": 460, "pos": [2700, 1300], "rot": 1.5, "t0": 4.2, "t1": 12.4},
+    {"type": "paper", "lines": [["REFERENCES", 84]], "w": 900, "h": 280, "pos": [3000, 1950], "rot": 1, "t0": 12.5, "t1": 22.9},
+    {"type": "paper", "lines": [["REF 1", 72]], "w": 480, "h": 210, "pos": [2400, 2550], "rot": -3, "t0": 13.0, "t1": 22.9},
+    {"type": "paper", "lines": [["REF 2", 72]], "w": 480, "h": 210, "pos": [3000, 2600], "rot": 2, "t0": 13.5, "t1": 22.9},
+    {"type": "paper", "lines": [["REF 3", 72]], "w": 480, "h": 210, "pos": [3600, 2550], "rot": 4, "t0": 14.0, "t1": 22.9},
+    {"type": "paper", "lines": [["STYLE GUIDE", 70], ["camera - pace - light", 44], ["same rules every shot", 44]], "w": 1000, "h": 480, "pos": [3000, 3500], "rot": -2, "t0": 22.9, "t1": 25.4},
+    {"type": "paper", "lines": [["ONE CAMERA MOVE", 70], ["per shot", 44], ["something moves", 44], ["in every frame", 44]], "w": 1000, "h": 520, "pos": [1800, 3500], "rot": 2, "t0": 25.4, "t1": 30.9},
+    {"type": "stamp", "text": "DEMO FIRST", "pos": [4200, 3500], "rot": -8, "t0": 30.9, "t1": 37.1},
+    {"type": "paper", "lines": [["CHECK THE DEMO", 66], ["[ ] objects through objects", 40], ["[ ] frozen hands", 40], ["[ ] style drift", 40]], "w": 1100, "h": 560, "pos": [4200, 4700], "rot": -1, "t0": 32.1, "t1": 37.1},
+    {"type": "paper", "lines": [["FRAME BY FRAME", 84], ["then export", 48]], "w": 1000, "h": 330, "pos": [1800, 4700], "rot": 1.5, "t0": 37.1, "t1": 41.7},
+    {"type": "paper", "lines": [["CREDIT PACKS", 84], ["no subscription", 48], ["failed jobs refund", 44]], "w": 1000, "h": 400, "pos": [1800, 2000], "rot": -1, "t0": 41.7, "t1": 44.7},
+    {"type": "paper", "lines": [["NAGA-FILMS.COM", 96]], "w": 1100, "h": 260, "pos": [3000, 4360], "rot": 0, "t0": 44.8}
+  ],
+  "strings": [
+    {"a": [3000, 1950], "b": [2400, 2550], "t0": 13.6, "dur": 0.6, "t1": 22.9},
+    {"a": [3000, 1950], "b": [3000, 2600], "t0": 14.0, "dur": 0.6, "t1": 22.9},
+    {"a": [3000, 1950], "b": [3600, 2550], "t0": 14.4, "dur": 0.6, "t1": 22.9}
+  ],
+  "circles": [
+    {"c": [4050, 4670], "rx": 170, "ry": 34, "t0": 33.4, "dur": 0.5, "t1": 37.1},
+    {"c": [3000, 4490], "rx": 420, "ry": 40, "t0": 45.6, "dur": 0.5}
+  ]
+}
