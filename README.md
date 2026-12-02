@@ -39,6 +39,24 @@ A 50-second test video made with this skill: a voiceover, cards with timed revea
 | 6. Stills | Check the layout before rendering | `scripts/render_cards.py --stills` |
 | 7. Full render | Renders in parallel, then muxes the voice | `scripts/render_cards.py` |
 
+## Install as a Claude Code skill
+
+Clone the repo into your personal skills folder:
+
+```bash
+git clone https://github.com/Nagacash/naga-documentary.git ~/.claude/skills/naga-documentary
+```
+
+Then start a new Claude Code session. The skill loads from `SKILL.md`. Ask for a documentary or explainer animation, for example "make a documentary animation from this script".
+
+To update later:
+
+```bash
+git -C ~/.claude/skills/naga-documentary pull
+```
+
+Rendering needs the Setup steps below (Python 3.12 venv and `ffmpeg`). The skill can't run without them.
+
 ## Setup
 
 Render dependencies need Python 3.12. OpenCV wheels are not available for 3.14 yet.
