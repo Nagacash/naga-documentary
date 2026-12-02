@@ -25,7 +25,7 @@ Stills come first. You check the layout on a few frames before the full render.
 
 A 50-second test video made with this skill: a voiceover, cards with timed reveals, and AI-generated images (Higgsfield) on a dark theme with a gold accent.
 
-[Watch the example (MP4, 8 MB)](docs/example-naga-ai-content.mp4)
+[Watch the example (MP4, 960×540, 1.2 MB)](docs/example-naga-ai-content.mp4)
 
 ## Pipeline
 
